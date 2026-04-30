@@ -1,0 +1,245 @@
+  body.comment-page {
+    font-family: 'Aboreto', cursive;
+    background: linear-gradient(120deg, #e6ebef 0%, #ffffff 40%, #cfd6dc 60%, #e6ebef 100%);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+        h1, h2 {
+            text-align: center;
+            color: #141313;
+        }
+
+        /* =========================
+   Comment System Styles
+   ========================= */
+
+/* فرم ارسال کامنت */
+#commentForm {
+    width: 700px;
+    max-width: 90%;
+    margin: 50px auto;
+    padding: 60px 50px;
+    background: url('images/24.svg') no-repeat center center;
+    background-size: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ورودی‌ها */
+#commentForm input,
+#commentForm textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+#commentForm textarea {
+    height: 120px;
+}
+
+/* دکمه submit */
+#commentForm button {
+    background-color: #1a851a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    width: auto;
+}
+
+#commentForm button:hover {
+    background-color: #1664c1;
+}
+
+/* لیست کامنت‌ها */
+#comments {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+/* هر کامنت */
+#comments div {
+    background-color: #9ff89a;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* پیام وضعیت */
+#statusMessage {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+
+/* =========================
+   Admin Dashboard Styles
+   ========================= */
+
+body.admin-dashboard {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('images/01.png') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.admin-dashboard h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-top: 30px;
+}
+
+/* container اصلی */
+.admin-dashboard #dashboardContainer {
+    width: 800px;
+    max-width: 90%;
+    margin: 40px auto;
+    padding: 50px;
+    background-color: rgba(255,255,255,0.9);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* آمار */
+.admin-dashboard #stats p {
+    font-size: 1rem;
+    margin: 8px 0;
+}
+
+/* هر کامنت */
+.admin-dashboard .comment-item {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* دکمه‌ها */
+.admin-dashboard .btn-approve {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.admin-dashboard .btn-approve:hover {
+    background-color: #1e7e34;
+}
+
+.admin-dashboard .btn-delete {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin-dashboard .btn-delete:hover {
+    background-color: #a71d2a;
+}
+
+/* پیام وضعیت */
+.admin-dashboard #statusMessage {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+#comments div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#comments div button {
+    width: auto;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* =========================
+   LOGIN
+   ========================= */
+
+body.login-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('images/01.png') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+/* container */
+#loginContainer {
+    background-color: rgba(224, 224, 224, 0.9);
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 400px;
+    max-width: 90%;
+    text-align: center;
+}
+
+/* title */
+h1 {
+    color: #000;
+    margin-bottom: 30px;
+}
+
+/* input */
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+/* button */
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #1a73e8;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4a9c33;
+}
+
+/* message */
+#loginMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+

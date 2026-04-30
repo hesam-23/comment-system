@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Comment System</title>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+<body class="comment-page">
+    <h1>Submit a Comment</h1>
+
+    <form id="commentForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="statusMessage"></div>
+
+    <h2>Comments</h2>
+    <div id="comments"></div>
+
+<script>
+const form = document.getElementById('commentForm');
+const commentsDiv = document.getElementById('comments');
+const statusDiv = document.getElementById('statusMessage');
+
+function renderComments(comments) {
+    commentsDiv.innerHTML = '';
+    const approvedComments = comments.filter(c => c.approved).reverse();
+    approvedComments.forEach(c => {
+        const div = document.createElement('div');
+        div.innerHTML = `<strong>${c.name}</strong> (${new Date(c.date).toLocaleString()}):<br>${c.message}`;
+        commentsDiv.appendChild(div);
+    });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    fetch('/comment')
+        .then(res => res.json())
+        .then(data => renderComments(data.comments));
+});
+
+form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const formData = {
+        name: form.name.value,
+        message: form.message.value
+    };
+
+    try {
+       const res = await fetch('/comment', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify(formData)
+       });
+
+       const data = await res.json();
+
+       if (!res.ok) {
+           statusDiv.style.color = 'red';
+           statusDiv.textContent = data.message;
+           return;
+       }
+
+       if (data.success) {
+           statusDiv.style.color = 'green';
+           statusDiv.textContent = "Your comment has been submitted and is awaiting approval.";
+           form.reset();
+       } else {
+           statusDiv.style.color = 'red';
+           statusDiv.textContent = data.message;
+       }
+
+       renderComments(data.comments);
+
+    } catch (err) {
+        console.error(err);
+        statusDiv.style.color = 'red';
+        statusDiv.textContent = "Error connecting to server!";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <body class="admin-dashboard">
+    <h1>Comment Admin Dashboard</h1>
+
+    <div id="dashboardContainer">
+        <div id="stats">
+            <p>Total Comments: <span id="totalComments">0</span></p>
+            <p>Approved: <span id="approvedComments">0</span></p>
+            <p>Pending: <span id="pendingComments">0</span></p>
+        </div>
+
+        <div id="statusMessage"></div>
+        <div id="comments"></div>
+    </div>
+
+<script>
+const commentsDiv = document.getElementById('comments');
+
+function renderComments(comments) {
+    commentsDiv.innerHTML = '';
+    comments.forEach((c, i) => {
+        const div = document.createElement('div');
+        div.innerHTML = `<strong>${c.name}</strong> (${new Date(c.date).toLocaleString()}):<br>${c.message}<br>Approved: ${c.approved}`;
+
+        const btnApprove = document.createElement('button');
+        btnApprove.textContent = 'Approve';
+        btnApprove.onclick = () => {
+            fetch('/approve', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ index: i })
+            })
+            .then(res => res.json())
+            .then(() => fetchAllComments());
+        };
+
+        const btnDelete = document.createElement('button');
+        btnDelete.textContent = 'Delete';
+        btnDelete.onclick = () => {
+            fetch('/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ index: i })
+            })
+            .then(res => res.json())
+            .then(() => fetchAllComments());
+        };
+
+        div.appendChild(btnApprove);
+        div.appendChild(btnDelete);
+        commentsDiv.appendChild(div);
+    });
+}
+
+function fetchAllComments() {
+    fetch('/comment')
+        .then(res => res.json())
+        .then(data => {
+            renderComments(data.comments);
+            fetchStats();
+        });
+}
+
+function fetchStats() {
+    fetch('/stats')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('totalComments').textContent = data.totalComments;
+            document.getElementById('approvedComments').textContent = data.approvedComments;
+            document.getElementById('pendingComments').textContent = data.pendingComments;
+        });
+}
+
+window.addEventListener('DOMContentLoaded', fetchAllComments);
+</script>
+</body>
+</html>

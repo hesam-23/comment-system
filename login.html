@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <div id="loginContainer">
+        <h1>Admin Login</h1>
+
+        <form id="loginForm">
+            <input type="password" name="password" placeholder="Admin Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <div id="loginMessage"></div>
+    </div>
+
+<script>
+const form = document.getElementById('loginForm');
+const msgDiv = document.getElementById('loginMessage');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const password = form.password.value;
+
+    try {
+        const res = await fetch('/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            msgDiv.style.color = 'green';
+            msgDiv.textContent = "Login successful! You can now access the Dashboard.";
+            form.reset();
+        } else {
+            msgDiv.style.color = 'red';
+            msgDiv.textContent = "Incorrect password!";
+        }
+    } catch(err) {
+        msgDiv.style.color = 'red';
+        msgDiv.textContent = "Server error. Please try again!";
+        console.error(err);
+    }
+});
+</script>
+</body>
+</html>
