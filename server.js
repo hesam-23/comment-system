@@ -11,7 +11,7 @@ const commentLimiter = rateLimit({
     handler: (req, res) => {
         res.status(429).json({ 
             success: false, 
-            message: "تعداد ارسال کامنت زیاد است، لطفا بعدا تلاش کنید." 
+            message: "You're posting too quickly. Please try again later." 
         });
     }
 });
@@ -65,14 +65,14 @@ app.post('/comment', commentLimiter, (req, res) => {
     let { name, message } = req.body;
 
     if (!name || !message) {
-        return res.json({ success: false, message: "نام و پیام الزامی است." });
+        return res.json({ success: false, message: "Please enter your name and message." });
     }
 
     // محدودیت طول پیام برای دمو رزومه
     if (message.length > 5) {
         return res.json({ 
             success: false, 
-            message: "پیام بیش از حد طولانی است. حداکثر ۵ کاراکتر مجاز است.", 
+            message: "Message must be 5 characters or fewer.", 
             comments 
         });
     }
